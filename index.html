@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f2027">
+<title>Devbhoomi Tunes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🎶 Devbhoomi Tunes</h1>
+  <p>Garhwali + Kumaoni Songs Hub</p>
+</header>
+
+<!-- Search & Sort -->
+<div class="controls">
+  <input type="text" id="search" placeholder="Search songs...">
+  <select id="sort">
+    <option value="az">Name A-Z</option>
+    <option value="za">Name Z-A</option>
+    <option value="artist">Artist</option>
+    <option value="new">Newest</option>
+    <option value="old">Oldest</option>
+  </select>
+</div>
+
+<!-- Category Buttons -->
+<div class="categories">
+  <button onclick="filterCategory('All')">All</button>
+  <button onclick="filterCategory('Garhwali')">Garhwali</button>
+  <button onclick="filterCategory('Kumaoni')">Kumaoni</button>
+</div>
+
+<!-- Songs Container -->
+<div id="songsContainer"></div>
+
+<!-- Song Not Found -->
+<div id="notFound" style="display:none;">
+  <p>😔 Song not found</p>
+  <a href="https://instagram.com/raj_rwt.012" target="_blank" class="dmBtn">DM us on Instagram</a>
+</div>
+
+<!-- Player Bar -->
+<div id="playerBar">
+  <button onclick="prevSong()">⏮</button>
+  <audio id="audioPlayer" controls></audio>
+  <button onclick="nextSong()">⏭</button>
+</div>
+
+<!-- Scripts -->
+<script src="script.js"></script>
+
+<!-- PWA Install Button Script -->
+<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('service-worker.js')
+  .then(reg => console.log("SW registered:", reg))
+  .catch(err => console.log("SW registration failed:", err));
+}
+
+// Custom install prompt
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e=>{
+  e.preventDefault();
+  deferredPrompt = e;
+  const btn = document.createElement('button');
+  btn.innerText = "Install Devbhoomi Tunes";
+  btn.style = "position:fixed;bottom:100px;right:20px;padding:10px 20px;background:#0f2027;color:white;border:none;border-radius:8px;cursor:pointer;";
+  document.body.appendChild(btn);
+  btn.addEventListener('click', ()=>{
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(choice=>{
+      console.log(choice.outcome);
+      btn.remove();
+    });
+  });
+});
+</script>
+
+
+</body>
+</html>
